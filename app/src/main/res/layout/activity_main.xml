@@ -2,18 +2,92 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
+    android:background="#BDE8FF"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:context=".MainActivity">
+    android:layout_height="match_parent">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Hello World!"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+
+
+
+        <Toolbar
+            android:background="#4A90E2"
+            android:layout_width="match_parent"
+            android:layout_height="?actionBarSize"
+            android:id="@+id/toolbar">
+
+           <ImageButton
+               android:layout_width="50dp"
+               android:layout_height="50dp"
+
+
+            <Switch
+                android:id="@+id/switchDark"
+                android:text="Dark Mode"
+                android:textColor="#fff"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+
+            <Switch
+                android:id="@+id/switchLang"
+                android:text="Arabic"
+                android:textColor="#fff"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+        </Toolbar>
+
+
+    <LinearLayout
+        android:id="@+id/mainContent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_alignParentTop="true"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toTopOf="@id/toolbar"
+        tools:layout_editor_absoluteX="0dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="10dp"
+            android:text="Reminder"
+            android:textSize="30sp" />
+
+        <Button
+            android:id="@+id/btnMedicine"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="Medicine" />
+
+        <Button
+            android:id="@+id/btnMeeting"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="Meeting" />
+
+        <Button
+            android:id="@+id/btnCourse"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="Course" />
+
+        <Button
+            android:id="@+id/btnLessons"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="Lessons" />
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/btnAddTodo"
+            android:layout_width="98dp"
+            android:layout_height="114dp"
+            android:layout_alignParentBottom="true"
+            android:layout_centerHorizontal="true"
+            android:background="#FF5A79"
+            android:elevation="10dp"
+            android:src="@android:drawable/ic_input_add" />
+
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

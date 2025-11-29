@@ -7,6 +7,7 @@ android {
     namespace = "com.example.friendlyscheduler"
     compileSdk {
         version = release(36)
+
     }
 
     defaultConfig {
