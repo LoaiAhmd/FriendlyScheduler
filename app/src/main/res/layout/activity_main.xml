@@ -2,92 +2,87 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:background="#BDE8FF"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:id="@+id/main"
+    tools:context=".MainActivity">
 
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        style="@style/ToolBarStyle"
+        android:layout_width="match_parent"
+        android:layout_height="?actionBarSize"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
 
+        <ImageButton
+            android:id="@+id/id_settings"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_gravity="start"
+            android:background="@null"
+            android:src="@drawable/icons_settings_1"
+            tools:ignore="SpeakableTextPresentCheck,TouchTargetSizeCheck"
+            tools:layout_editor_absoluteX="16dp" />
 
+    </androidx.appcompat.widget.Toolbar>
 
-        <Toolbar
-            android:background="#4A90E2"
-            android:layout_width="match_parent"
-            android:layout_height="?actionBarSize"
-            android:id="@+id/toolbar">
-
-           <ImageButton
-               android:layout_width="50dp"
-               android:layout_height="50dp"
-
-
-            <Switch
-                android:id="@+id/switchDark"
-                android:text="Dark Mode"
-                android:textColor="#fff"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"/>
-
-
-            <Switch
-                android:id="@+id/switchLang"
-                android:text="Arabic"
-                android:textColor="#fff"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"/>
-        </Toolbar>
-
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/fragmentContainerView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/toolbar"
+        app:layout_constraintVertical_bias="0.0"
+        tools:layout_editor_absoluteX="-32dp" />
 
     <LinearLayout
-        android:id="@+id/mainContent"
+        android:id="@+id/linearLayout"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_alignParentTop="true"
-        android:orientation="vertical"
-        app:layout_constraintBottom_toTopOf="@id/toolbar"
-        tools:layout_editor_absoluteX="0dp">
+        android:layout_height="?actionBarSize"
+        android:orientation="horizontal"
+        android:background="@color/green"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
 
-        <TextView
+        <ImageButton
+            android:id="@+id/id_btn_reminder_fragment"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_marginTop="10dp"
-            android:text="Reminder"
-            android:textSize="30sp" />
+            android:layout_gravity="start|center"
+            android:layout_weight="1"
+            android:background="@null"
+            android:src="@drawable/reminder_empty"
+            android:text="@string/string_reminder_button"
+            app:cornerRadius="10dp"
+            tools:ignore="SpeakableTextPresentCheck,TouchTargetSizeCheck" />
 
-        <Button
-            android:id="@+id/btnMedicine"
-            android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:text="Medicine" />
-
-        <Button
-            android:id="@+id/btnMeeting"
-            android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:text="Meeting" />
-
-        <Button
-            android:id="@+id/btnCourse"
-            android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:text="Course" />
-
-        <Button
-            android:id="@+id/btnLessons"
-            android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:text="Lessons" />
-
-        <com.google.android.material.floatingactionbutton.FloatingActionButton
-            android:id="@+id/btnAddTodo"
-            android:layout_width="98dp"
-            android:layout_height="114dp"
-            android:layout_alignParentBottom="true"
-            android:layout_centerHorizontal="true"
-            android:background="#FF5A79"
-            android:elevation="10dp"
-            android:src="@android:drawable/ic_input_add" />
-
+        <ImageButton
+            android:id="@+id/id_btn_todo_fragment"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end|center"
+            android:layout_weight="1"
+            android:background="@null"
+            android:src="@drawable/todo_empty"
+            android:text="@string/string_todo_button"
+            app:cornerRadius="10dp"
+            tools:ignore="SpeakableTextPresentCheck,TouchTargetSizeCheck" />
     </LinearLayout>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="52dp"
+        android:layout_marginBottom="100dp"
+        android:alpha="0.5"
+        android:backgroundTint="@color/green"
+        android:src="@android:drawable/ic_input_add"
+        android:tint="@android:color/transparent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        tools:ignore="SpeakableTextPresentCheck" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
