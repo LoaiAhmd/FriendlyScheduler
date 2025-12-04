@@ -6,4 +6,30 @@
     </style>
 
     <style name="Theme.FriendlyScheduler" parent="Base.Theme.FriendlyScheduler" />
+
+    <!-- Text -->
+    <style name="Text">
+        <item name="android:textColor"> @color/black </item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- ToolBar -->
+    <style name="ToolBarStyle">
+        <item name="android:background">@color/green</item>
+        <item name="titleTextColor">@color/black</item>
+        <item name="titleTextStyle">@style/Text</item>
+    </style>
+
+    <!-- LinearLayout -->
+    <style name="LinearLayoutStyle">
+        <item name="backgroundColor">@color/green</item>
+    </style>
+
+    <!-- Button -->
+    <style name="Button">
+        <item name="android:backgroundTint">@color/green</item>
+        <item name="android:textColor">@color/black</item>
+    </style>
+
 </resources>

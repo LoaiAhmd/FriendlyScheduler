@@ -4,4 +4,25 @@
         <!-- Customize your dark theme here. -->
         <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
     </style>
+
+    <!-- ToolBar -->
+    <style name="ToolBarStyle">
+        <item name="android:background"> @color/darkgreen</item>
+        <item name="titleTextColor"> @color/white </item>
+        <item name="android:titleTextStyle">@style/Text</item>
+    </style>
+
+    <!-- LinearLayout -->
+    <style name="LinearLayoutStyle">
+        <item name="backgroundColor">@color/darkgreen</item>
+    </style>
+
+
+    <!-- Button -->
+    <style name="Button">
+        <item name="android:backgroundTint"> @color/darkgreen </item>
+        <item name="android:textColor"> @color/white </item>
+    </style>
+
+
 </resources>

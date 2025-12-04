@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name"> المنظم </string>
+    <string name="string_reminder_default"> لا يوجد تذكيرات </string>
+    <string name="string_todo_default">لا يوجد مهام</string>
+    <string name="string_reminder_button">التذكيرات</string>
+    <string name="string_todo_button">المهام</string>
+    <string name="string_settings">الإعدادات</string>
+    <string name="string_darkmode_switch">الوضع المظلم</string>
+    <string name="string_language_spinner">اللغة</string>
+</resources>
