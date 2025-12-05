@@ -7,4 +7,15 @@
     <string name="string_settings">Settings</string>
     <string name="string_darkmode_switch">Dark Mode</string>
     <string name="string_language_spinner">Language</string>
+    <string name="string_alertdialog_title">Add New Reminder</string>
+    <string name="string_alertdialog_positive_button">Add</string>
+    <string name="string_alertdialog_negative_button">Cancel</string>
+    <string name="string_snackbar_add">Reminder is Added Successfully</string>
+    <string name="string_snackbar_update">Reminder is Updated Successfully</string>
+    <string name="string_snackbar_delete">Reminder is Deleted Successfully</string>
+    <string name="string_alertdialog_toast">Please Enter a name</string>
+    <string name="string_alertdialog_edittext">Enter a Reminder</string>
+    <string name="string_popmenu_udate">Update</string>
+    <string name="string_popmenu_delete">Delete</string>
+    <!-- TODO: Remove or change this placeholder text -->
 </resources>

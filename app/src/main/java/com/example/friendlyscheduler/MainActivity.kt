@@ -1,14 +1,19 @@
 package com.example.friendlyscheduler
 
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.os.Bundle
-import android.widget.Button
 import android.widget.ImageButton
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.compose.ui.graphics.Color
+import androidx.core.content.ContextCompat
+import androidx.core.graphics.drawable.toDrawable
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
+import com.example.friendlyscheduler.fragments.ReminderFragment
+import com.example.friendlyscheduler.fragments.TodoFragment
 
 class MainActivity : AppCompatActivity() {
 
@@ -31,6 +36,7 @@ class MainActivity : AppCompatActivity() {
 
         val btn_reminder = findViewById<ImageButton>(R.id.id_btn_reminder_fragment)
         val btn_todo = findViewById<ImageButton>(R.id.id_btn_todo_fragment)
+        val fab = findViewById<ImageButton>(R.id.fab)
         val btn_settings = findViewById<ImageButton>(R.id.id_settings)
 
         replaceFragment(ReminderFragment())
@@ -43,6 +49,14 @@ class MainActivity : AppCompatActivity() {
         }
         btn_settings.setOnClickListener {
             startActivity(Intent(this, Settings::class.java))
+        }
+        fab.setOnClickListener {
+            val currentFragment = supportFragmentManager.findFragmentById(R.id.fragmentContainerView)
+            when(currentFragment){
+                is ReminderFragment -> {
+                    currentFragment.onClickFAB(false, null)
+                }
+            }
         }
     }
 
