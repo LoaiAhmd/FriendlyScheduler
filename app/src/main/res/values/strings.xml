@@ -6,6 +6,10 @@
     <string name="string_todo_button">To do list</string>
     <string name="string_settings">Settings</string>
     <string name="string_darkmode_switch">Dark Mode</string>
+    <string name="string_notifications_switch">Notifications</string>
+    <string name="string_notification_enabled">Notifications are Enabled</string>
+    <string name="string_notification_disabled">Notifications are Disabled</string>
+    <string name="string_notification_message">Now is time for </string>
     <string name="string_language_spinner">Language</string>
     <string name="string_alertdialog_title">Add New Reminder</string>
     <string name="string_alertdialog_positive_button">Add</string>

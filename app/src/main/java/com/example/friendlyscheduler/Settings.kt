@@ -1,22 +1,32 @@
 package com.example.friendlyscheduler
 
+import android.Manifest
 import android.content.SharedPreferences
+import android.content.pm.PackageManager
+import android.os.Build
+import android.os.Build.VERSION.SDK_INT
 import android.os.Bundle
 import android.view.MenuItem
 import android.widget.ArrayAdapter
 import android.widget.Spinner
 import android.widget.Switch
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.appcompat.widget.Toolbar
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.friendlyscheduler.notification.Notification
 
 class Settings : AppCompatActivity() {
 
     private lateinit var spinner : Spinner
     private lateinit var sp : SharedPreferences
     private var dm : Boolean = false
+    private val notification = Notification()
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -36,6 +46,43 @@ class Settings : AppCompatActivity() {
         sp = getSharedPreferences("DarkMode", MODE_PRIVATE)
         val darkmode_switch = findViewById<Switch>(R.id.id_darkmode_switch)
         darkMode(darkmode_switch)
+
+        val notificationSwitch = findViewById<Switch>(R.id.id_notification_switch)
+
+        val requestPermissionLauncher = registerForActivityResult(
+            ActivityResultContracts.RequestPermission(),
+        ) { isGranted: Boolean ->
+            if (isGranted) {
+                Toast.makeText(this, R.string.string_notification_enabled, Toast.LENGTH_SHORT).show()
+                notificationSwitch.isChecked = true
+            } else {
+                Toast.makeText(this, R.string.string_notification_disabled,Toast.LENGTH_SHORT).show()
+                notificationSwitch.isChecked = false
+            }
+        }
+        notificationSwitch.setOnCheckedChangeListener { _, isChecked ->
+            if (isChecked) {
+                if (SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    if (ContextCompat.checkSelfPermission(
+                            this,
+                            Manifest.permission.POST_NOTIFICATIONS) ==
+                        PackageManager.PERMISSION_GRANTED
+                    )
+                    {
+                        Toast.makeText(this, R.string.string_notification_enabled, Toast.LENGTH_SHORT).show()
+                    }
+                    else {
+                        requestPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    }
+                }
+                else{
+                    Toast.makeText(this, R.string.string_notification_enabled, Toast.LENGTH_SHORT).show()
+                }
+            }
+            else
+                Toast.makeText(this, R.string.string_notification_disabled, Toast.LENGTH_SHORT).show()
+        }
+
 
         spinner = findViewById<Spinner>(R.id.spinner)
         val listitems = listOf<String>("\uD83C\uDDEA\uD83C\uDDEC اللغة العربية", "English \uD83C\uDFC8")

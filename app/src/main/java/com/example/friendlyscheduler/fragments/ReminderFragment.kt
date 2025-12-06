@@ -1,6 +1,7 @@
 package com.example.friendlyscheduler.fragments
 
 import android.app.Activity
+import android.content.Context
 import android.content.Context.MODE_PRIVATE
 import android.content.SharedPreferences
 import android.os.Bundle
@@ -11,6 +12,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.DatePicker
+import android.widget.TimePicker
 import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.LinearLayout
@@ -20,14 +22,14 @@ import android.widget.TextView
 import android.widget.Toast
 import android.widget.ToggleButton
 import androidx.appcompat.app.AlertDialog
+import android.view.ContextThemeWrapper
 import com.google.android.material.snackbar.Snackbar
 import androidx.lifecycle.lifecycleScope
 import com.example.friendlyscheduler.R
 import com.example.friendlyscheduler.data.Dao.SchedulerDao
 import com.example.friendlyscheduler.data.SchedularDatabase
 import com.example.friendlyscheduler.data.entities.RemindersEntity
-import com.google.android.material.timepicker.MaterialTimePicker
-import com.google.android.material.timepicker.TimeFormat
+import com.example.friendlyscheduler.notification.Notification
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -41,6 +43,7 @@ class ReminderFragment : Fragment() {
     private lateinit var listView: ListView
     private lateinit var reminders: MutableList<RemindersEntity>
     private lateinit var sp: SharedPreferences
+    public val notification = Notification()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -59,6 +62,8 @@ class ReminderFragment : Fragment() {
         loadReminders()
 //        actionClickListItem()
 
+        notification.createNotificationChannel(requireContext() as Context)
+
         return view
     }
 
@@ -70,28 +75,43 @@ class ReminderFragment : Fragment() {
                 setText(reminders[pos].remindername)
             else
                 hint = getString(R.string.string_alertdialog_edittext)
+
         }
         val btn_showDatePicker = ToggleButton(requireContext()).apply {
             textOn = "Hide Date"
             textOff = "Add Date"
             isChecked = false
         }
-        val datePicker = DatePicker(requireContext()).apply {
+        val spinnerDatePicker = ContextThemeWrapper(requireContext(), R.style.SpinnerDatePicker)
+        val datePicker = DatePicker(spinnerDatePicker).apply {
             visibility = View.GONE
         }
+
+        val timePicker = TimePicker(requireContext()).apply {
+            visibility = View.GONE
+        }
+
+        val horizontalLayout = LinearLayout(requireContext()).apply {
+            orientation = LinearLayout.VERTICAL
+            addView(datePicker)
+            addView(timePicker)
+        }
+
         val layout = LinearLayout(requireContext()).apply {
             orientation = LinearLayout.VERTICAL
             addView(et_newReminderName)
-            addView(datePicker)
+            addView(horizontalLayout)
             addView(btn_showDatePicker)
         }
 
         btn_showDatePicker.setOnCheckedChangeListener { buttonView, isChecked ->
             if(isChecked) {
                 datePicker.visibility = View.VISIBLE
+                timePicker.visibility = View.VISIBLE
             }
             else{
                 datePicker.visibility = View.GONE
+                timePicker.visibility = View.GONE
             }
         }
 
@@ -100,25 +120,16 @@ class ReminderFragment : Fragment() {
             .setView(layout)
             .setPositiveButton(R.string.string_alertdialog_positive_button) { _, _ ->
                 if(isUpdate){
-//                    et_newReminderName.setText(reminders[pos].remindername)
                     sp.edit().putInt("id", reminders[pos].reminderid).apply()
-//                    text = et_newReminderName.text.toString().trim()
                 }
                 val text = et_newReminderName.text.toString().trim()
                 if (text.isNotEmpty()) {
-                    val timePicker = MaterialTimePicker.Builder()
-                        .setTimeFormat(TimeFormat.CLOCK_24H)
-                        .setHour(12)
-                        .setMinute(0)
-                        .build()
-
-                    timePicker.addOnPositiveButtonClickListener {
                         val calender = Calendar.getInstance()
                         calender.set(
                             datePicker.year,
                             datePicker.month,
                             datePicker.dayOfMonth,
-                            timePicker.hour, timePicker.minute)
+                            timePicker.hour, timePicker.minute, 0)
                         lifecycleScope.launch {
                             withContext(Dispatchers.IO) {
                                 var date : Date = calender.time
@@ -147,10 +158,13 @@ class ReminderFragment : Fragment() {
                                         Snackbar.LENGTH_SHORT
                                     ).show()
                             }
+                            notification.createNotification(
+                                requireContext() as Context,
+                                text,
+                                calender
+                                )
                             loadReminders()
                         }
-                    }
-                    timePicker.show(requireActivity().supportFragmentManager, "time_picker")
 
                 } else {
                     Toast.makeText(

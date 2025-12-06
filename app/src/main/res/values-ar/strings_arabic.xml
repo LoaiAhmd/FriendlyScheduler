@@ -7,6 +7,10 @@
     <string name="string_todo_button">المهام</string>
     <string name="string_settings">الإعدادات</string>
     <string name="string_darkmode_switch">الوضع المظلم</string>
+    <string name="string_notifications_switch">الإشعارات</string>
+    <string name="string_notification_enabled">تم تفعيل الإشعارات</string>
+    <string name="string_notification_disabled">تم إلغاء تفعيل الإشعارات</string>
+    <string name="string_notification_message"> حان الآن موعد</string>
     <string name="string_language_spinner">اللغة</string>
     <string name="string_alertdialog_title">إضافة تذكير جديد</string>
     <string name="string_alertdialog_positive_button">إضافة</string>
