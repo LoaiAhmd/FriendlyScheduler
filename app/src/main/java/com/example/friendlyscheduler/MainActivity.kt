@@ -20,7 +20,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
 
         val sp = getSharedPreferences("DarkMode", MODE_PRIVATE)
-        var darkmode : Boolean = sp.getBoolean("dark", false)
+        var darkmode : Boolean = sp.getBoolean("DarkMode", false)
         if(darkmode)
             AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
         else

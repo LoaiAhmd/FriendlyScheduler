@@ -48,22 +48,23 @@ class Notification : BroadcastReceiver() {
         notificationManager.createNotificationChannel(channel)
     }
 
-    fun createNotification(context: Context, title : String, calendar: Calendar){
-        val intent = Intent(context.applicationContext, Notification::class.java)
-        val message = context.getString(R.string.string_notification_message) + " " + title
-        intent.putExtra(TITLE_EXTRA, title)
-        intent.putExtra(MESSAGE_EXTRA, message)
+    fun createNotification(context: Context, notification_id : Int, title : String, calendar: Calendar){
+        val intent = Intent(context.applicationContext, Notification::class.java).apply {
+            putExtra("UNIQUE_ID", notification_id)
+            putExtra(TITLE_EXTRA, title)
+            putExtra(MESSAGE_EXTRA, context.getString(R.string.string_notification_message) + " " + title)
+        }
 
         val pendingIntent = PendingIntent.getBroadcast(
             context.applicationContext,
-            NOTIFICATIN_ID,
+            notification_id,
             intent,
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
 
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         if (calendar.timeInMillis <= System.currentTimeMillis()){
-            Toast.makeText(context, "Time is GONE", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, R.string.string_notification_time_gone, Toast.LENGTH_SHORT).show()
         }
         else{
             alarmManager.setExact(
@@ -71,7 +72,19 @@ class Notification : BroadcastReceiver() {
                 calendar.timeInMillis,
                 pendingIntent
             )
-            Toast.makeText(context, "Time is DONE", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, R.string.string_notification_time_done, Toast.LENGTH_SHORT).show()
         }
+    }
+
+    fun cancelNotification(context: Context, notification_id: Int){
+        val intent = Intent(context.applicationContext, Notification::class.java)
+        val pendingIntent = PendingIntent.getBroadcast(
+            context.applicationContext,
+            notification_id,
+            intent,
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+        )
+        val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        alarmManager.cancel(pendingIntent)
     }
 }

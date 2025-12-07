@@ -21,14 +21,21 @@
         <item name="titleTextStyle">@style/Text</item>
     </style>
 
+    <!-- ImageButton -->
+    <style name="ImageButtonStyle">
+        <item name="tint">@color/black</item>
+    </style>
+
     <!-- LinearLayout -->
     <style name="LinearLayoutStyle">
         <item name="backgroundColor">@color/green</item>
     </style>
 
     <!-- Button -->
-    <style name="Button">
+    <style name="FabStyle">
         <item name="android:backgroundTint">@color/green</item>
+        <item name="android:tint">@color/black</item>
+        <item name="cornerRadius">50dp</item>
     </style>
 
 </resources>

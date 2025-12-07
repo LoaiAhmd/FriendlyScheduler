@@ -6,6 +6,7 @@ import com.example.friendlyscheduler.data.entities.TaskEntity
 import com.example.friendlyscheduler.data.entities.RemindersEntity
 import com.example.friendlyscheduler.data.relations.TopicWithTasks
 import kotlinx.coroutines.flow.Flow
+import java.util.Date
 
 @Dao
 interface SchedulerDao {
@@ -14,6 +15,9 @@ interface SchedulerDao {
     fun readAllReminders(): List<RemindersEntity>
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun addReminder(reminder : RemindersEntity)
+
+    @Query("SELECT reminderid FROM TBL_Reminders WHERE reminderdate = :rem_date")
+    suspend fun getReminderID(rem_date : Date) : Int
 
     @Update
     suspend fun updateReminder(reminder: RemindersEntity)

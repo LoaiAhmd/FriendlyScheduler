@@ -23,10 +23,9 @@ import com.example.friendlyscheduler.notification.Notification
 class Settings : AppCompatActivity() {
 
     private lateinit var spinner : Spinner
-    private lateinit var sp : SharedPreferences
+    private lateinit var spDarkMode : SharedPreferences
+    private lateinit var spNotifications : SharedPreferences
     private var dm : Boolean = false
-    private val notification = Notification()
-
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -43,11 +42,13 @@ class Settings : AppCompatActivity() {
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         supportActionBar?.setDisplayShowHomeEnabled(true)
 
-        sp = getSharedPreferences("DarkMode", MODE_PRIVATE)
+        spDarkMode = getSharedPreferences("DarkMode", MODE_PRIVATE)
+        spNotifications = getSharedPreferences("Notification", MODE_PRIVATE)
         val darkmode_switch = findViewById<Switch>(R.id.id_darkmode_switch)
         darkMode(darkmode_switch)
 
         val notificationSwitch = findViewById<Switch>(R.id.id_notification_switch)
+        notificationSwitch.isChecked = spNotifications.getBoolean("Notification", false)
 
         val requestPermissionLauncher = registerForActivityResult(
             ActivityResultContracts.RequestPermission(),
@@ -55,9 +56,11 @@ class Settings : AppCompatActivity() {
             if (isGranted) {
                 Toast.makeText(this, R.string.string_notification_enabled, Toast.LENGTH_SHORT).show()
                 notificationSwitch.isChecked = true
+                spNotifications.edit().putBoolean("Notification", true).apply()
             } else {
                 Toast.makeText(this, R.string.string_notification_disabled,Toast.LENGTH_SHORT).show()
                 notificationSwitch.isChecked = false
+                spNotifications.edit().putBoolean("Notification", false).apply()
             }
         }
         notificationSwitch.setOnCheckedChangeListener { _, isChecked ->
@@ -78,9 +81,13 @@ class Settings : AppCompatActivity() {
                 else{
                     Toast.makeText(this, R.string.string_notification_enabled, Toast.LENGTH_SHORT).show()
                 }
+                spNotifications.edit().putBoolean("Notification", true).apply()
             }
-            else
-                Toast.makeText(this, R.string.string_notification_disabled, Toast.LENGTH_SHORT).show()
+            else {
+                Toast.makeText(this, R.string.string_notification_disabled, Toast.LENGTH_SHORT)
+                    .show()
+                spNotifications.edit().putBoolean("Notification", false).apply()
+            }
         }
 
 
@@ -92,14 +99,14 @@ class Settings : AppCompatActivity() {
     }
 
     private fun darkMode(switch: Switch) {
-        dm = sp.getBoolean("dark", false)
+        dm = spDarkMode.getBoolean("DarkMode", false)
         if (dm) {
             switch.setChecked(true)
             AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
         }
         switch.setOnClickListener{
             dm = switch.isChecked
-            sp.edit().putBoolean("dark", dm).apply()
+            spDarkMode.edit().putBoolean("DarkMode", dm).apply()
             AppCompatDelegate.setDefaultNightMode(if(dm) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO)
         }
     }

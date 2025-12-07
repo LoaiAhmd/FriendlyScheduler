@@ -10,8 +10,13 @@
     <string name="string_notification_enabled">Notifications are Enabled</string>
     <string name="string_notification_disabled">Notifications are Disabled</string>
     <string name="string_notification_message">Now is time for </string>
+    <string name="string_notification_time_gone">WARNING!! Time is GONE!!</string>
+    <string name="string_notification_time_done">Notification Done</string>
+    <string name="string_notification_warning">WARNING!! Notifications are Disable</string>
     <string name="string_language_spinner">Language</string>
     <string name="string_alertdialog_title">Add New Reminder</string>
+    <string name="string_alertdialog_togglebutton_on">Select Date</string>
+    <string name="string_alertdialog_togglebutton_off">Hide Date</string>
     <string name="string_alertdialog_positive_button">Add</string>
     <string name="string_alertdialog_negative_button">Cancel</string>
     <string name="string_snackbar_add">Reminder is Added Successfully</string>

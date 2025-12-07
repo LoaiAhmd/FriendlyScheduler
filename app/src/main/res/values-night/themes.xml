@@ -2,7 +2,7 @@
     <!-- Base application theme. -->
     <style name="Base.Theme.FriendlyScheduler" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+         <item name="colorPrimary">@color/gray</item>
     </style>
 
     <!-- ToolBar -->
@@ -12,6 +12,11 @@
         <item name="android:titleTextStyle">@style/Text</item>
     </style>
 
+    <!-- ImageButton -->
+    <style name="ImageButtonStyle">
+        <item name="tint">@color/white</item>
+    </style>
+
     <!-- LinearLayout -->
     <style name="LinearLayoutStyle">
         <item name="backgroundColor">@color/darkgreen</item>
@@ -19,9 +24,10 @@
 
 
     <!-- Button -->
-    <style name="Button">
-        <item name="android:backgroundTint"> @color/darkgreen </item>
-        <item name="android:textColor"> @color/white </item>
+    <style name="FabStyle">
+        <item name="android:backgroundTint">@color/darkgreen</item>
+        <item name="android:tint">@color/white</item>
+        <item name="cornerRadius">50dp</item>
     </style>
 
 

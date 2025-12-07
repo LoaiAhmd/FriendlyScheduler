@@ -11,8 +11,13 @@
     <string name="string_notification_enabled">تم تفعيل الإشعارات</string>
     <string name="string_notification_disabled">تم إلغاء تفعيل الإشعارات</string>
     <string name="string_notification_message"> حان الآن موعد</string>
+    <string name="string_notification_time_gone">تنبيه!! التاريخ قديم!!</string>
+    <string name="string_notification_time_done">تم تعيين الإشعار في التاريخ المحدد</string>
+    <string name="string_notification_warning">تنبيه!! الإشعارات غير مفعلة</string>
     <string name="string_language_spinner">اللغة</string>
     <string name="string_alertdialog_title">إضافة تذكير جديد</string>
+    <string name="string_alertdialog_togglebutton_on">تحديد الوقت والتاريخ</string>
+    <string name="string_alertdialog_togglebutton_off">إخفاء الوقت والتاريخ</string>
     <string name="string_alertdialog_positive_button">إضافة</string>
     <string name="string_alertdialog_negative_button">إلغاء</string>
     <string name="string_snackbar_add">تم إضافة التذكير بنجاح</string>
