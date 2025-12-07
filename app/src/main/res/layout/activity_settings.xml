@@ -28,25 +28,34 @@
             android:id="@+id/id_notification_switch"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
             android:layout_marginVertical="10dp"
+            android:layout_weight="1"
             android:text="@string/string_notifications_switch"
-            android:textSize="20sp" />
+            android:textSize="20sp"
+            android:thumbTint="@color/cyan"
+            android:trackTint="@color/white"
+            tools:ignore="TouchTargetSizeCheck" />
 
         <Switch
             android:id="@+id/id_darkmode_switch"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
             android:layout_marginVertical="10dp"
+            android:layout_weight="1"
             android:text="@string/string_darkmode_switch"
-            android:textSize="20sp" />
+            android:textSize="20sp"
+            android:thumbTint="@color/cyan"
+            android:trackTint="@color/white"
+            tools:ignore="TouchTargetSizeCheck" />
 
         <Spinner
             android:id="@+id/spinner"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1" />
+            android:layout_weight="1"
+            android:background="@color/white"
+            android:textAlignment="center"
+            tools:ignore="TouchTargetSizeCheck" />
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

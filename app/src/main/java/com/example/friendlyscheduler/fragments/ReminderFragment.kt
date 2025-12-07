@@ -239,7 +239,7 @@ class ReminderListAdapter(
         val btn_remindericon = view.findViewById<ImageButton>(R.id.id_remindericon_item_img)
 
         txt_remindername.text = arraylist[position].remindername
-        txt_reminderdate.text = arraylist[position].reminderdate.toString()
+        txt_reminderdate.text = arraylist[position].reminderdate.toLocaleString()
 
         btn_remindericon.setOnClickListener {
             val popupmenu = PopupMenu(context, view, Gravity.START)
