@@ -12,8 +12,8 @@ import androidx.core.graphics.drawable.toDrawable
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
+import com.example.friendlyscheduler.fragments.FilterFragment
 import com.example.friendlyscheduler.fragments.ReminderFragment
-import com.example.friendlyscheduler.fragments.TodoFragment
 
 class MainActivity : AppCompatActivity() {
 
@@ -45,7 +45,7 @@ class MainActivity : AppCompatActivity() {
             replaceFragment(ReminderFragment())
         }
         btn_todo.setOnClickListener {
-            replaceFragment(TodoFragment())
+            replaceFragment(FilterFragment() as Fragment)
         }
         btn_settings.setOnClickListener {
             startActivity(Intent(this, Settings::class.java))

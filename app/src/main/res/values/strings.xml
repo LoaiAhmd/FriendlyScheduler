@@ -26,5 +26,6 @@
     <string name="string_alertdialog_edittext">Enter a Reminder</string>
     <string name="string_popmenu_udate">Update</string>
     <string name="string_popmenu_delete">Delete</string>
+    <string name="title_activity_filter_fragment">FilterFragment</string>
     <!-- TODO: Remove or change this placeholder text -->
 </resources>

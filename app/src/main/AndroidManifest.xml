@@ -2,8 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:allowBackup="true"
@@ -14,14 +14,20 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.FriendlyScheduler">
-        <receiver android:name=".notification.Notification"
-            android:enabled="true"/>
+        <activity
+            android:name=".fragments.FilterFragment"
+            android:exported="false"
+            android:label="@string/title_activity_filter_fragment"
+            android:theme="@style/Theme.FriendlyScheduler" />
+
+        <receiver
+            android:name=".notification.Notification"
+            android:enabled="true" />
+
         <activity
             android:name=".Settings"
             android:exported="false" />
-        <activity
-            android:name=".Todo"
-            android:exported="false" />
+
         <activity
             android:name=".MainActivity"
             android:exported="true">
