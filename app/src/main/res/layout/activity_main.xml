@@ -66,7 +66,7 @@
             tools:ignore="SpeakableTextPresentCheck,TouchTargetSizeCheck" />
 
         <ImageButton
-            android:id="@+id/id_btn_todo_fragment"
+            android:id="@+id/id_btn_filter_fragment"
             style="@style/ImageButtonStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

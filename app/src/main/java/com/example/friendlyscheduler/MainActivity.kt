@@ -1,14 +1,10 @@
 package com.example.friendlyscheduler
 
 import android.content.Intent
-import android.content.res.ColorStateList
 import android.os.Bundle
 import android.widget.ImageButton
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
-import androidx.compose.ui.graphics.Color
-import androidx.core.content.ContextCompat
-import androidx.core.graphics.drawable.toDrawable
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
@@ -35,7 +31,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         val btn_reminder = findViewById<ImageButton>(R.id.id_btn_reminder_fragment)
-        val btn_todo = findViewById<ImageButton>(R.id.id_btn_todo_fragment)
+        val btn_filter = findViewById<ImageButton>(R.id.id_btn_filter_fragment)
         val fab = findViewById<ImageButton>(R.id.fab)
         val btn_settings = findViewById<ImageButton>(R.id.id_settings)
 
@@ -44,8 +40,9 @@ class MainActivity : AppCompatActivity() {
         btn_reminder.setOnClickListener {
             replaceFragment(ReminderFragment())
         }
-        btn_todo.setOnClickListener {
-            replaceFragment(FilterFragment() as Fragment)
+        btn_filter.setOnClickListener {
+            replaceFragment(FilterFragment() )
+
         }
         btn_settings.setOnClickListener {
             startActivity(Intent(this, Settings::class.java))

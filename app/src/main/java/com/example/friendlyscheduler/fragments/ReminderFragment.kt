@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Context
 import android.content.Context.MODE_PRIVATE
 import android.content.SharedPreferences
+import android.os.Build
 import android.os.Bundle
 import android.view.Gravity
 import androidx.fragment.app.Fragment
@@ -23,6 +24,7 @@ import android.widget.Toast
 import android.widget.ToggleButton
 import androidx.appcompat.app.AlertDialog
 import android.view.ContextThemeWrapper
+import androidx.annotation.RequiresApi
 import androidx.compose.ui.window.Dialog
 import com.google.android.material.snackbar.Snackbar
 import androidx.lifecycle.lifecycleScope
@@ -44,8 +46,9 @@ class ReminderFragment : Fragment() {
     private lateinit var reminderDao : SchedulerDao
     private lateinit var noRemindersText: View
     private lateinit var listView: ListView
-    private lateinit var reminders: MutableList<RemindersEntity>
+    public lateinit var reminders: MutableList<RemindersEntity>
 
+    @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?

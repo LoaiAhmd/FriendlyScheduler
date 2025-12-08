@@ -15,7 +15,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.FriendlyScheduler">
         <activity
-            android:name=".fragments.FilterFragment"
+            android:name=".fragments.JPCFilterFragment"
             android:exported="false"
             android:label="@string/title_activity_filter_fragment"
             android:theme="@style/Theme.FriendlyScheduler" />

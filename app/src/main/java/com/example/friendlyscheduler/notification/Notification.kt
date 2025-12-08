@@ -1,6 +1,7 @@
 package com.example.friendlyscheduler.notification
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.AlarmManager
 import android.app.NotificationChannel
@@ -15,6 +16,7 @@ import android.os.Build.VERSION.SDK_INT
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.result.ActivityResultLauncher
+import androidx.annotation.RequiresApi
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import com.example.friendlyscheduler.MainActivity
@@ -38,6 +40,7 @@ class Notification : BroadcastReceiver() {
         manager.notify(NOTIFICATIN_ID, notification)
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     fun createNotificationChannel(context: Context){
         val name = "Channel Name"
         val description = "A Description of the Channel"
@@ -48,6 +51,7 @@ class Notification : BroadcastReceiver() {
         notificationManager.createNotificationChannel(channel)
     }
 
+    @SuppressLint("ScheduleExactAlarm")
     fun createNotification(context: Context, notification_id : Int, title : String, calendar: Calendar){
         val intent = Intent(context.applicationContext, Notification::class.java).apply {
             putExtra("UNIQUE_ID", notification_id)
