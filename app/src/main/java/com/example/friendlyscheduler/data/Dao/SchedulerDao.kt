@@ -20,4 +20,17 @@ interface SchedulerDao {
 
     @Delete
     suspend fun deleteReminder(reminder: RemindersEntity)
+
+/********************************/
+    @Query("SELECT DISTINCT date(reminderdate/1000, 'unixepoch', 'localtime') FROM TBL_Reminders")
+    fun getAllDays(): List<String>
+
+    @Query("""
+    SELECT * FROM TBL_Reminders 
+    WHERE date(reminderdate/1000, 'unixepoch', 'localtime') 
+    = date(:selectedDate/1000, 'unixepoch', 'localtime')
+    """)
+    fun getRemindersByDay(selectedDate: Date): List<RemindersEntity>
+
+/***************************/
 }
