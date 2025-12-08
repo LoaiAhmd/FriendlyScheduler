@@ -39,14 +39,14 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.Calendar
 import java.util.Date
+import java.util.Locale
 
 lateinit var spNotifications: SharedPreferences
 class ReminderFragment : Fragment() {
     private lateinit var db : SchedularDatabase
-    private lateinit var reminderDao : SchedulerDao
     private lateinit var noRemindersText: View
     private lateinit var listView: ListView
-    public lateinit var reminders: MutableList<RemindersEntity>
+    private lateinit var reminders: MutableList<RemindersEntity>
 
     @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreateView(
@@ -57,7 +57,6 @@ class ReminderFragment : Fragment() {
         val view = inflater.inflate(R.layout.fragment_reminder, container, false)
 
         db = SchedularDatabase.getInstance(requireContext())
-        reminderDao = db.schedulerDao()
 
         listView = view.findViewById(R.id.id_listview)
         noRemindersText = view.findViewById(R.id.id_noreminders)
@@ -242,7 +241,8 @@ class ReminderListAdapter(
         val btn_remindericon = view.findViewById<ImageButton>(R.id.id_remindericon_item_img)
 
         txt_remindername.text = arraylist[position].remindername
-        txt_reminderdate.text = arraylist[position].reminderdate.toLocaleString()
+        txt_reminderdate.text = java.text.SimpleDateFormat("d MMMM yyyy - HH:mm:ss", Locale.getDefault()).
+                    format(arraylist[position].reminderdate)
 
         btn_remindericon.setOnClickListener {
             val popupmenu = PopupMenu(context, view, Gravity.START)

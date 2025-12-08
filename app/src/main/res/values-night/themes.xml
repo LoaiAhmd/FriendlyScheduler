@@ -5,11 +5,21 @@
         <item name="android:windowBackground">#2B2B2B</item>
     </style>
 
+    <!-- Text -->
+    <style name="TextStyle">
+        <item name="android:textColor">@color/white</item>
+    </style>
+
     <!-- ToolBar -->
     <style name="ToolBarStyle">
         <item name="android:background">@color/darkcyan</item>
         <item name="titleTextColor"> @color/white </item>
         <item name="android:titleTextStyle">@style/Text</item>
+    </style>
+
+    <!-- Card -->
+    <style name="CardStyle">
+        <item name="android:backgroundTint">@color/darkcyan</item>
     </style>
 
     <!-- ImageButton -->
@@ -27,8 +37,13 @@
         <item name="backgroundColor">@color/darkcyan</item>
     </style>
 
+    <!--Button-->
+    <style name="ButtonStyle">
+        <item name="android:backgroundTint">@color/darkcyan</item>
+        <item name="android:textColor">@color/white</item>
+    </style>
 
-    <!-- Button -->
+    <!-- Fab -->
     <style name="FabStyle">
         <item name="android:backgroundTint">@color/darkcyan</item>
         <item name="android:tint">@color/white</item>

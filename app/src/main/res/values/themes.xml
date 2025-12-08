@@ -10,8 +10,6 @@
     <!-- Text -->
     <style name="Text">
         <item name="android:textColor">@color/black</item>
-        <item name="android:textSize">20sp</item>
-        <item name="android:textStyle">bold</item>
     </style>
 
     <!-- ToolBar -->
@@ -19,6 +17,11 @@
         <item name="android:background">@color/cyan</item>
         <item name="titleTextColor">@color/black</item>
         <item name="titleTextStyle">@style/Text</item>
+    </style>
+
+        <!-- Card -->
+    <style name="CardStyle">
+        <item name="android:backgroundTint">@color/cyan</item>
     </style>
 
     <!-- ImageButton -->
@@ -31,7 +34,13 @@
         <item name="backgroundColor">@color/cyan</item>
     </style>
 
-    <!-- Button -->
+    <!--Button-->
+    <style name="ButtonStyle">
+        <item name="android:backgroundTint">@color/cyan</item>
+        <item name="android:textColor">@color/black</item>
+    </style>
+
+    <!-- Fab -->
     <style name="FabStyle">
         <item name="android:backgroundTint">@color/cyan</item>
         <item name="android:tint">@color/black</item>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name"> المنظم </string>
+    <string name="app_name"> فكرني شكرًا </string>
     <string name="string_reminder_default"> لا يوجد تذكيرات </string>
     <string name="string_todo_default">لا يوجد مهام</string>
     <string name="string_reminder_button">التذكيرات</string>
@@ -29,6 +29,7 @@
     <string name="string_popmenu_delete">حذف</string>
 
 
+    <string name="string_btn_filter">تصفية</string>
 
 
 </resources>

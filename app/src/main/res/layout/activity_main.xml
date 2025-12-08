@@ -12,6 +12,7 @@
         android:id="@+id/toolbar"
         style="@style/ToolBarStyle"
         app:title="@string/app_name"
+        android:elevation="10dp"
         android:layout_width="match_parent"
         android:layout_height="?actionBarSize"
         app:layout_constraintEnd_toEndOf="parent"

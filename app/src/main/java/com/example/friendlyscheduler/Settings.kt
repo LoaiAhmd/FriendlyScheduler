@@ -1,12 +1,16 @@
 package com.example.friendlyscheduler
 
 import android.Manifest
+import android.content.Context
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.os.Build
 import android.os.Build.VERSION.SDK_INT
 import android.os.Bundle
 import android.view.MenuItem
+import android.view.View
+import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Spinner
 import android.widget.Switch
@@ -18,7 +22,7 @@ import androidx.appcompat.widget.Toolbar
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.example.friendlyscheduler.notification.Notification
+import java.util.Locale
 
 class Settings : AppCompatActivity() {
 
@@ -96,6 +100,16 @@ class Settings : AppCompatActivity() {
         val arrayAdapter = ArrayAdapter(this, R.layout.spinner_item, listitems)
         arrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         spinner.adapter = arrayAdapter
+//        spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+//            override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
+//                when (position) {
+//                    0 -> setLocale("ar")
+//                    1 -> setLocale("en")
+//                }
+//                recreate()
+//            }
+//            override fun onNothingSelected(parent: AdapterView<*>) {}
+//        }
     }
 
     private fun darkMode(switch: Switch) {

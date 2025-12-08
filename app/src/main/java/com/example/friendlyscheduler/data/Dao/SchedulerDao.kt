@@ -6,7 +6,6 @@ import java.util.Date
 
 @Dao
 interface SchedulerDao {
-    // Reminders Dao
     @Query("SELECT * FROM TBL_Reminders ORDER BY reminderid ASC")
     fun readAllReminders(): List<RemindersEntity>
     @Insert(onConflict = OnConflictStrategy.IGNORE)

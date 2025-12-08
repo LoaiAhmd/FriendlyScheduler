@@ -96,19 +96,19 @@ fun FilterScreen(modifier: Modifier = Modifier) {
                 .fillMaxWidth()
                 .padding(top = 16.dp)
         ) {
-            items(ReminderFragment().reminders.size) { index ->
-                Card(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 6.dp),
-                    elevation = CardDefaults.cardElevation(4.dp)
-                ) {
-                    Text(
-                        text = ReminderFragment().reminders[index].remindername,
-                        modifier = Modifier.padding(16.dp)
-                    )
-                }
-            }
+//            items(ReminderFragment().reminders.size) { index ->
+//                Card(
+//                    modifier = Modifier
+//                        .fillMaxWidth()
+//                        .padding(vertical = 6.dp),
+//                    elevation = CardDefaults.cardElevation(4.dp)
+//                ) {
+//                    Text(
+//                        text = ReminderFragment().reminders[index].remindername,
+//                        modifier = Modifier.padding(16.dp)
+//                    )
+//                }
+//            }
         }
     }
 

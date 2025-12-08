@@ -5,7 +5,7 @@
     android:layout_height="wrap_content"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     app:cardCornerRadius="15dp"
-    android:backgroundTint="@color/white"
+    style="@style/CardStyle"
     app:cardElevation="20dp"
     >
 
@@ -26,10 +26,10 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Reminder Name"
-                android:textColor="@color/black"
                 android:textSize="25sp"
                 android:textStyle="bold"
                 android:layout_weight="1"
+                style="@style/TextStyle"
                 />
 
             <TextView
@@ -38,7 +38,7 @@
                 android:layout_height="wrap_content"
                 android:textSize="18sp"
                 android:text="reminder date"
-                android:textColor="@color/gray"
+                style="@style/TextStyle"
                 android:layout_weight="2"
                 />
 
@@ -51,6 +51,7 @@
             android:layout_gravity="end |center"
             android:backgroundTint="@android:color/transparent"
             android:src="@drawable/edit"
+            style="@style/ImageButtonStyle"
             tools:ignore="SpeakableTextPresentCheck"
             />
 

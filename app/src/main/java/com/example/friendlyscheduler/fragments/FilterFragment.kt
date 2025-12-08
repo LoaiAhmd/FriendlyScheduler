@@ -6,10 +6,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
-import android.widget.LinearLayout
 import android.widget.ListView
 import android.widget.Spinner
-import android.widget.TextView
 import androidx.lifecycle.lifecycleScope
 import com.example.friendlyscheduler.R
 import com.example.friendlyscheduler.data.SchedularDatabase
