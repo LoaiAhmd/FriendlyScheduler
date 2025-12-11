@@ -6,6 +6,7 @@
     <string name="string_reminder_button">التذكيرات</string>
     <string name="string_todo_button">المهام</string>
     <string name="string_settings">الإعدادات</string>
+    <string name="string_spinner_select">تحديد اللغة</string>
     <string name="string_darkmode_switch">الوضع المظلم</string>
     <string name="string_notifications_switch">الإشعارات</string>
     <string name="string_notification_enabled">تم تفعيل الإشعارات</string>
@@ -27,9 +28,21 @@
     <string name="string_alertdialog_edittext">أضف تذكير</string>
     <string name="string_popmenu_udate">تعديل</string>
     <string name="string_popmenu_delete">حذف</string>
+    <string name="string_btn_filter">عرض تذكيرات التاريخ المحدد</string>
+    <string name="string_firebase_toast_nothing_tofilter">لا يوجد شيء للعرض</string>
 
-
-    <string name="string_btn_filter">تصفية</string>
+    <string name="string_firebase_logging">جارٍ تسجيل الدخول... حاول مرة أخرى بعد لحظة</string>
+    <string name="string_firebase_backup_all">نسخ الاحتياط *لكل البيانات* إلى السحابة</string>
+    <string name="string_firebase_backup_selected">نسخ احتياطي *لتاريخ محدد*</string>
+    <string name="string_firebase_restore">استعادة من السحابة</string>
+    <string name="string_firebase_dialog_title">مزامنة السحابة (خاصة)</string>
+    <string name="string_firebase_toast_nodate">لم يتم اختيار أي تاريخ</string>
+    <string name="string_firebase_toast_nothing_toupload">لا يوجد شيء لرفعه</string>
+    <string name="string_firebase_toast_backup_successful">تم النسخ الاحتياطي بنجاح!</string>
+    <string name="string_firebase_toast_backup_failed">فشل النسخ الاحتياطي:</string>
+    <string name="string_firebase_toast_backup_notfound">لا يوجد نسخ احتياطي خاص</string>
+    <string name="string_firebase_toast_restore_number">تمت استعادة التذكيرات الخاصة!</string>
+    <string name="string_firebase_toast_restore_failed">فشلت الاستعادة:</string>
 
 
 </resources>

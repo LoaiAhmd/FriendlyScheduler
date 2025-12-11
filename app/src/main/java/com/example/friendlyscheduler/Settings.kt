@@ -2,6 +2,7 @@ package com.example.friendlyscheduler
 
 import android.Manifest
 import android.content.Context
+import android.content.Intent
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.content.res.Configuration
@@ -29,6 +30,7 @@ class Settings : AppCompatActivity() {
     private lateinit var spinner : Spinner
     private lateinit var spDarkMode : SharedPreferences
     private lateinit var spNotifications : SharedPreferences
+    private lateinit var spLanguage : SharedPreferences
     private var dm : Boolean = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -94,19 +96,30 @@ class Settings : AppCompatActivity() {
             }
         }
 
-
+        spLanguage = getSharedPreferences("Language", MODE_PRIVATE)
         spinner = findViewById<Spinner>(R.id.spinner)
-        val listitems = listOf<String>("\uD83C\uDDEA\uD83C\uDDEC اللغة العربية", "English \uD83C\uDFC8")
+        val listitems = listOf<String>(
+            getString(R.string.string_spinner_select),
+            "\uD83C\uDDEA\uD83C\uDDEC اللغة العربية",
+            "English \uD83C\uDFC8")
         val arrayAdapter = ArrayAdapter(this, R.layout.spinner_item, listitems)
         arrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         spinner.adapter = arrayAdapter
+        val savedLang = spLanguage.getString("Language", "en")
+        spinner.setSelection(
+            when (savedLang) {
+                "ar" -> 1
+                "en" -> 2
+                else -> 0
+            }
+        )
 //        spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
 //            override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
 //                when (position) {
-//                    0 -> setLocale("ar")
-//                    1 -> setLocale("en")
+//                    0 -> {}
+//                    1 -> setLocale("ar")
+//                    2 -> setLocale("en")
 //                }
-//                recreate()
 //            }
 //            override fun onNothingSelected(parent: AdapterView<*>) {}
 //        }

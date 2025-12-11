@@ -54,9 +54,11 @@ class FilterFragment : Fragment() {
         lifecycleScope.launch {
             refreshSpinner()
         }
-
         btnFilter.setOnClickListener {
-            if (spinner.adapter == null || spinner.adapter.count == 0) return@setOnClickListener
+            if (spinner.adapter == null || spinner.adapter.count == 0) {
+                Toast.makeText(requireContext(), R.string.string_firebase_toast_nothing_tofilter, Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
 
             val selected = spinner.selectedItem.toString()
             val uiFmt = SimpleDateFormat("d MMMM yyyy", Locale.getDefault())
@@ -78,14 +80,18 @@ class FilterFragment : Fragment() {
 
     fun onFabClick() {
         if (auth.currentUser == null) {
-            Toast.makeText(requireContext(), "Logging in... Try again in a second", Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), R.string.string_firebase_logging, Toast.LENGTH_SHORT).show()
             auth.signInAnonymously()
             return
         }
 
-        val options = arrayOf("Backup ALL to Cloud", "Backup SELECTED Date", "Restore FROM Cloud")
+        val options = arrayOf(
+            requireContext().getString(R.string.string_firebase_backup_all),
+            requireContext().getString(R.string.string_firebase_backup_selected),
+            requireContext().getString(R.string.string_firebase_restore)
+        )
         val builder = AlertDialog.Builder(requireContext())
-        builder.setTitle("Cloud Sync (Private)")
+        builder.setTitle(requireContext().getString(R.string.string_firebase_dialog_title))
         builder.setItems(options) { _, which ->
             when (which) {
                 0 -> uploadToFirestore(uploadAll = true)
@@ -93,7 +99,7 @@ class FilterFragment : Fragment() {
                     if (spinner.adapter != null && spinner.adapter.count > 0) {
                         uploadToFirestore(uploadAll = false)
                     } else {
-                        Toast.makeText(requireContext(), "No date selected", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(requireContext(), R.string.string_firebase_toast_nodate, Toast.LENGTH_SHORT).show()
                     }
                 }
                 2 -> restoreFromFirestore()
@@ -117,7 +123,7 @@ class FilterFragment : Fragment() {
             }
 
             if (remindersToUpload.isEmpty()) {
-                Toast.makeText(requireContext(), "Nothing to upload", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), R.string.string_firebase_toast_nothing_toupload, Toast.LENGTH_SHORT).show()
                 return@launch
             }
 
@@ -135,10 +141,10 @@ class FilterFragment : Fragment() {
 
             batch.commit()
                 .addOnSuccessListener {
-                    Toast.makeText(requireContext(), "Private Backup Successful!", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(), R.string.string_firebase_toast_backup_successful, Toast.LENGTH_SHORT).show()
                 }
                 .addOnFailureListener { e ->
-                    Toast.makeText(requireContext(), "Backup Failed: ${e.message}", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(), "${R.string.string_firebase_toast_backup_failed} ${e.message}", Toast.LENGTH_SHORT).show()
                 }
         }
     }
@@ -153,7 +159,7 @@ class FilterFragment : Fragment() {
             .get()
             .addOnSuccessListener { result ->
                 if (result.isEmpty) {
-                    Toast.makeText(requireContext(), "No private backup found.", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(), R.string.string_firebase_toast_backup_notfound, Toast.LENGTH_SHORT).show()
                     return@addOnSuccessListener
                 }
 
@@ -179,12 +185,12 @@ class FilterFragment : Fragment() {
                             }
                         }
                     }
-                    Toast.makeText(requireContext(), "Restored $count private reminders!", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(), "$count ${requireContext().getString(R.string.string_firebase_toast_restore_number)}", Toast.LENGTH_SHORT).show()
                     refreshSpinner()
                 }
             }
             .addOnFailureListener { e ->
-                Toast.makeText(requireContext(), "Restore Failed: ${e.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), "${R.string.string_firebase_toast_restore_failed} ${e.message}", Toast.LENGTH_SHORT).show()
             }
     }
 

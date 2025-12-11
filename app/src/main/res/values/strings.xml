@@ -5,6 +5,7 @@
     <string name="string_reminder_button">Reminders</string>
     <string name="string_todo_button">To do list</string>
     <string name="string_settings">Settings</string>
+    <string name="string_spinner_select">Select Language</string>
     <string name="string_darkmode_switch">Dark Mode</string>
     <string name="string_notifications_switch">Notifications</string>
     <string name="string_notification_enabled">Notifications are Enabled</string>
@@ -26,11 +27,22 @@
     <string name="string_alertdialog_edittext">Enter a Reminder</string>
     <string name="string_popmenu_udate">Update</string>
     <string name="string_popmenu_delete">Delete</string>
-
-
-    <string name="title_activity_filter_fragment">FilterFragment</string>
     <string name="string_btn_filter">Filter</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
-    <!-- TODO: Remove or change this placeholder text -->
+    <string name="string_firebase_toast_nothing_tofilter">Nothing to show</string>
+
+    <string name="string_firebase_logging">Logging in... Try again in a second</string>
+    <string name="string_firebase_backup_all">Backup ALL to Cloud</string>
+    <string name="string_firebase_backup_selected">Backup SELECTED Date</string>
+    <string name="string_firebase_restore">Restore FROM Cloud</string>
+    <string name="string_firebase_dialog_title">Cloud Sync (Private)</string>
+    <string name="string_firebase_toast_nodate">No date selected</string>
+    <string name="string_firebase_toast_nothing_toupload">Nothing to upload</string>
+    <string name="string_firebase_toast_backup_successful">Private Backup Successful!</string>
+    <string name="string_firebase_toast_backup_failed">Backup Failed:</string>
+    <string name="string_firebase_toast_backup_notfound">No private backup found</string>
+    <string name="string_firebase_toast_restore_number">Private reminders are restored!</string>
+    <string name="string_firebase_toast_restore_failed">Restore Failed:</string>
+
+    <string name="title_activity_filter_fragment">Filter Fragment</string>
+
 </resources>

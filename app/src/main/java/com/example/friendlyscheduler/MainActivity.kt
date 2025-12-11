@@ -1,13 +1,16 @@
 package com.example.friendlyscheduler
 
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.os.Bundle
 import android.widget.ImageButton
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentManager
 import com.example.friendlyscheduler.fragments.FilterFragment
 import com.example.friendlyscheduler.fragments.ReminderFragment
 
@@ -35,21 +38,36 @@ class MainActivity : AppCompatActivity() {
         val fab = findViewById<ImageButton>(R.id.fab)
         val btn_settings = findViewById<ImageButton>(R.id.id_settings)
 
+        btn_settings.setOnClickListener {
+            startActivity(Intent(this, Settings::class.java))
+        }
         replaceFragment(ReminderFragment())
-
         btn_reminder.setOnClickListener {
             replaceFragment(ReminderFragment())
         }
         btn_filter.setOnClickListener {
             replaceFragment(FilterFragment() )
-
         }
-        btn_settings.setOnClickListener {
-            startActivity(Intent(this, Settings::class.java))
-        }
+        supportFragmentManager.registerFragmentLifecycleCallbacks(
+            object : FragmentManager.FragmentLifecycleCallbacks() {
+                override fun onFragmentResumed(fm: FragmentManager, f: Fragment) {
+                    when (f) {
+                        is ReminderFragment -> {
+                            btn_reminder.setImageResource(R.drawable.reminder_full)
+                            btn_filter.setImageResource(R.drawable.todo_empty)
+                            fab.setImageResource(android.R.drawable.ic_input_add)
+                        }
+                        is FilterFragment -> {
+                            btn_filter.setImageResource(R.drawable.todo_full)
+                            btn_reminder.setImageResource(R.drawable.reminder_empty)
+                            fab.setImageResource(R.drawable.backup_sync)
+                        }
+                    }
+                }
+            }, true
+        )
         fab.setOnClickListener {
             val currentFragment = supportFragmentManager.findFragmentById(R.id.fragmentContainerView)
-
             when(currentFragment){
                 is ReminderFragment -> {
                     currentFragment.onClickFAB(false, null)

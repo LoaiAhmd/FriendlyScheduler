@@ -86,7 +86,7 @@ class ReminderFragment : Fragment() {
                 else
                     hint = getString(R.string.string_alertdialog_edittext)
             }
-        val btn_showDatePicker = view.findViewById<ToggleButton>(R.id.toggleButton).apply {
+        view.findViewById<ToggleButton>(R.id.toggleButton).apply {
             setOnCheckedChangeListener { _, isChecked ->
                 if (isChecked) {
                     datePicker.visibility = View.VISIBLE
@@ -97,7 +97,6 @@ class ReminderFragment : Fragment() {
                 }
             }
         }
-
 
         alertDialog.setPositiveButton(R.string.string_alertdialog_positive_button) { _, _ ->
             val text = et_newReminderName.text.toString().trim()
@@ -115,14 +114,14 @@ class ReminderFragment : Fragment() {
                                 RemindersEntity(
                                     reminders[pos].reminderid,
                                     remindername = text,
-                                    reminderdate = date.time // FIXED: Convert Date to Long
+                                    reminderdate = date.time
                                 )
                             )
                         } else {
                             db.schedulerDao().addReminder(
                                 RemindersEntity(
                                     remindername = text,
-                                    reminderdate = date.time // FIXED: Convert Date to Long
+                                    reminderdate = date.time
                                 )
                             )
                         }
@@ -145,8 +144,6 @@ class ReminderFragment : Fragment() {
                             val notification = Notification()
                             notification.createNotification(
                                 requireContext() as Context,
-                                // Note: Ensure getReminderID expects Date or Long in DAO.
-                                // Assuming it takes Date as per your previous DAO code.
                                 db.schedulerDao().getReminderID(calender.time),
                                 text,
                                 calender
@@ -160,7 +157,6 @@ class ReminderFragment : Fragment() {
                     }
                     loadReminders()
                 }
-
             } else {
                 Toast.makeText(
                     requireContext(),
@@ -170,7 +166,6 @@ class ReminderFragment : Fragment() {
             }
         }
             .setNegativeButton(R.string.string_alertdialog_negative_button, null)
-
         alertDialog.create().show()
     }
 
@@ -233,8 +228,6 @@ class ReminderListAdapter(
         val btn_remindericon = view.findViewById<ImageButton>(R.id.id_remindericon_item_img)
 
         txt_remindername.text = arraylist[position].remindername
-
-
         txt_reminderdate.text = java.text.SimpleDateFormat("d MMMM yyyy - HH:mm:ss", Locale.getDefault())
             .format(Date(arraylist[position].reminderdate))
 
