@@ -42,6 +42,7 @@ import java.util.Date
 import java.util.Locale
 
 lateinit var spNotifications: SharedPreferences
+
 class ReminderFragment : Fragment() {
     private lateinit var db : SchedularDatabase
     private lateinit var noRemindersText: View
@@ -53,7 +54,7 @@ class ReminderFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        // Inflate the layout for this fragment
+
         val view = inflater.inflate(R.layout.fragment_reminder, container, false)
 
         db = SchedularDatabase.getInstance(requireContext())
@@ -63,7 +64,6 @@ class ReminderFragment : Fragment() {
 
         spNotifications = requireContext().getSharedPreferences("Notification", MODE_PRIVATE)
         loadReminders()
-//        actionClickListItem()
 
         Notification().createNotificationChannel(requireContext() as Context)
 
@@ -96,79 +96,84 @@ class ReminderFragment : Fragment() {
                     timePicker.visibility = View.GONE
                 }
             }
-            alertDialog.setPositiveButton(R.string.string_alertdialog_positive_button) { _, _ ->
-                val text = et_newReminderName.text.toString().trim()
-                if (text.isNotEmpty()) {
-                    val calender = Calendar.getInstance()
-                    calender.set(
-                        datePicker.year, datePicker.month, datePicker.dayOfMonth,
-                        timePicker.hour, timePicker.minute
-                    )
-                    lifecycleScope.launch {
-                        withContext(Dispatchers.IO) {
-                            var date: Date = calender.time
-                            if (isUpdate) {
-                                db.schedulerDao().updateReminder(
-                                    RemindersEntity(
-                                        reminders[pos].reminderid,
-                                        remindername = text,
-                                        reminderdate = date
-                                    )
-                                )
-                            } else {
-                                db.schedulerDao().addReminder(
-                                    RemindersEntity(
-                                        remindername = text,
-                                        reminderdate = date
-                                    )
-                                )
-                            }
-                        }
-                        withContext(Dispatchers.Main) {
-                            if (isUpdate) {
-                                Snackbar.make(
-                                    requireView(),
-                                    R.string.string_snackbar_update,
-                                    Snackbar.LENGTH_SHORT
-                                ).show()
-                            } else {
-                                Snackbar.make(
-                                    requireView(),
-                                    R.string.string_snackbar_add,
-                                    Snackbar.LENGTH_SHORT
-                                ).show()
-                            }
-                            if (spNotifications.getBoolean("Notification", false) == true) {
-                                val notification = Notification()
-                                notification.createNotification(
-                                    requireContext() as Context,
-                                    db.schedulerDao().getReminderID(calender.time),
-                                    text,
-                                    calender
-                                )
-                            } else
-                                Toast.makeText(
-                                    requireContext(),
-                                    R.string.string_notification_warning,
-                                    Toast.LENGTH_LONG
-                                ).show()
-                        }
-                        loadReminders()
-                    }
-
-                } else {
-                    Toast.makeText(
-                        requireContext(),
-                        R.string.string_alertdialog_toast,
-                        Toast.LENGTH_SHORT
-                    ).show()
-                }
-            }
-                .setNegativeButton(R.string.string_alertdialog_negative_button, null)
-
-            alertDialog.create().show()
         }
+
+
+        alertDialog.setPositiveButton(R.string.string_alertdialog_positive_button) { _, _ ->
+            val text = et_newReminderName.text.toString().trim()
+            if (text.isNotEmpty()) {
+                val calender = Calendar.getInstance()
+                calender.set(
+                    datePicker.year, datePicker.month, datePicker.dayOfMonth,
+                    timePicker.hour, timePicker.minute
+                )
+                lifecycleScope.launch {
+                    withContext(Dispatchers.IO) {
+                        var date: Date = calender.time
+                        if (isUpdate) {
+                            db.schedulerDao().updateReminder(
+                                RemindersEntity(
+                                    reminders[pos].reminderid,
+                                    remindername = text,
+                                    reminderdate = date.time // FIXED: Convert Date to Long
+                                )
+                            )
+                        } else {
+                            db.schedulerDao().addReminder(
+                                RemindersEntity(
+                                    remindername = text,
+                                    reminderdate = date.time // FIXED: Convert Date to Long
+                                )
+                            )
+                        }
+                    }
+                    withContext(Dispatchers.Main) {
+                        if (isUpdate) {
+                            Snackbar.make(
+                                requireView(),
+                                R.string.string_snackbar_update,
+                                Snackbar.LENGTH_SHORT
+                            ).show()
+                        } else {
+                            Snackbar.make(
+                                requireView(),
+                                R.string.string_snackbar_add,
+                                Snackbar.LENGTH_SHORT
+                            ).show()
+                        }
+                        if (spNotifications.getBoolean("Notification", false) == true) {
+                            val notification = Notification()
+                            notification.createNotification(
+                                requireContext() as Context,
+                                // Note: Ensure getReminderID expects Date or Long in DAO.
+                                // Assuming it takes Date as per your previous DAO code.
+                                db.schedulerDao().getReminderID(calender.time),
+                                text,
+                                calender
+                            )
+                        } else
+                            Toast.makeText(
+                                requireContext(),
+                                R.string.string_notification_warning,
+                                Toast.LENGTH_LONG
+                            ).show()
+                    }
+                    loadReminders()
+                }
+
+            } else {
+                Toast.makeText(
+                    requireContext(),
+                    R.string.string_alertdialog_toast,
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
+            .setNegativeButton(R.string.string_alertdialog_negative_button, null)
+
+        alertDialog.create().show()
     }
+
     fun loadReminders(){
         lifecycleScope.launch(Dispatchers.IO) {
             reminders = db.schedulerDao().readAllReminders().toMutableList()
@@ -188,19 +193,6 @@ class ReminderFragment : Fragment() {
             }
         }
     }
-
-    // DOES NOT WORKING!!!! ----------------------
-//    private fun actionClickListItem() {
-//
-//        listView.setOnItemClickListener { parent, view, position, id ->
-//        Snackbar.make(
-//            requireView(),
-//            R.string.string_alertdialog_snackbar,
-//            Snackbar.LENGTH_SHORT
-//        ).show()
-//
-//        }
-//    }
 
     fun updateReminder(position: Int) {
         onClickFAB(true, position)
@@ -241,8 +233,10 @@ class ReminderListAdapter(
         val btn_remindericon = view.findViewById<ImageButton>(R.id.id_remindericon_item_img)
 
         txt_remindername.text = arraylist[position].remindername
-        txt_reminderdate.text = java.text.SimpleDateFormat("d MMMM yyyy - HH:mm:ss", Locale.getDefault()).
-                    format(arraylist[position].reminderdate)
+
+
+        txt_reminderdate.text = java.text.SimpleDateFormat("d MMMM yyyy - HH:mm:ss", Locale.getDefault())
+            .format(Date(arraylist[position].reminderdate))
 
         btn_remindericon.setOnClickListener {
             val popupmenu = PopupMenu(context, view, Gravity.START)

@@ -13,6 +13,7 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.example.friendlyscheduler.R
 import com.example.friendlyscheduler.data.SchedularDatabase
+import com.example.friendlyscheduler.data.entities.RemindersEntity
 import com.google.android.material.button.MaterialButton
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.Dispatchers
@@ -25,7 +26,6 @@ class FilterFragment : Fragment() {
 
     private lateinit var db: SchedularDatabase
     private lateinit var spinner: Spinner
-    // Initialize Firestore
     private val firestoreDb = FirebaseFirestore.getInstance()
 
     override fun onCreateView(
@@ -39,19 +39,15 @@ class FilterFragment : Fragment() {
 
         db = SchedularDatabase.getInstance(requireContext())
 
-        // Populate Spinner (Your existing code)
+
         lifecycleScope.launch {
-            val dbDates = withContext(Dispatchers.IO) { db.schedulerDao().getAllDays() }
-            val uiDates = dbDates.map { dbDate ->
-                val inFmt = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
-                val outFmt = SimpleDateFormat("d MMMM yyyy", Locale.getDefault())
-                outFmt.format(inFmt.parse(dbDate)!!)
-            }
-            spinner.adapter = ArrayAdapter(requireContext(), R.layout.spinner_item, uiDates)
+            refreshSpinner()
         }
 
-        // Filter Button (Your existing code)
+
         btnFilter.setOnClickListener {
+            if (spinner.adapter == null || spinner.adapter.count == 0) return@setOnClickListener
+
             val selected = spinner.selectedItem.toString()
             val uiFmt = SimpleDateFormat("d MMMM yyyy", Locale.getDefault())
             val selectedDate = uiFmt.parse(selected)!!
@@ -62,7 +58,8 @@ class FilterFragment : Fragment() {
                 }
                 val finalList = reminders.map { r ->
                     val timeFmt = SimpleDateFormat("HH:mm:ss", Locale.getDefault())
-                    "${r.remindername} - ${timeFmt.format(r.reminderdate)}"
+                    // Convert Long back to Date for display
+                    "${r.remindername} - ${timeFmt.format(java.util.Date(r.reminderdate))}"
                 }
                 listView.adapter = ArrayAdapter(requireContext(), android.R.layout.simple_list_item_1, finalList)
             }
@@ -72,25 +69,26 @@ class FilterFragment : Fragment() {
 
 
     fun onFabClick() {
-        if (spinner.adapter == null || spinner.adapter.count == 0) {
-            Toast.makeText(requireContext(), "No data available", Toast.LENGTH_SHORT).show()
-            return
-        }
+        val options = arrayOf("Backup ALL to Cloud", "Backup SELECTED Date", "Restore FROM Cloud")
 
         val builder = AlertDialog.Builder(requireContext())
-        builder.setTitle("Backup to Firestore")
-        builder.setMessage("Do you want to upload ALL data, or just the SELECTED date?")
-
-        builder.setPositiveButton("Upload ALL") { _, _ ->
-            uploadToFirestore(uploadAll = true)
+        builder.setTitle("Cloud Sync")
+        builder.setItems(options) { _, which ->
+            when (which) {
+                0 -> uploadToFirestore(uploadAll = true)
+                1 -> {
+                    if (spinner.adapter != null && spinner.adapter.count > 0) {
+                        uploadToFirestore(uploadAll = false)
+                    } else {
+                        Toast.makeText(requireContext(), "No date selected", Toast.LENGTH_SHORT).show()
+                    }
+                }
+                2 -> restoreFromFirestore()
+            }
         }
-
-        builder.setNegativeButton("Selected Only") { _, _ ->
-            uploadToFirestore(uploadAll = false)
-        }
-        builder.setNeutralButton("Cancel", null)
         builder.show()
     }
+
 
     private fun uploadToFirestore(uploadAll: Boolean) {
         lifecycleScope.launch {
@@ -110,23 +108,79 @@ class FilterFragment : Fragment() {
                 return@launch
             }
 
-
             val batch = firestoreDb.batch()
             val collectionRef = firestoreDb.collection("RemindersBackup")
 
             for (reminder in remindersToUpload) {
-                val docRef = collectionRef.document()
+                // Use ID as document name to prevent duplicates
+                val docRef = collectionRef.document(reminder.reminderid.toString())
                 batch.set(docRef, reminder)
             }
 
-
             batch.commit()
                 .addOnSuccessListener {
-                    Toast.makeText(requireContext(), "Success! Uploaded ${remindersToUpload.size} items.", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(), "Backup Successful!", Toast.LENGTH_SHORT).show()
                 }
                 .addOnFailureListener { e ->
-                    Toast.makeText(requireContext(), "Upload Failed: ${e.message}", Toast.LENGTH_LONG).show()
+                    Toast.makeText(requireContext(), "Backup Failed: ${e.message}", Toast.LENGTH_SHORT).show()
                 }
+        }
+    }
+
+
+    private fun restoreFromFirestore() {
+        firestoreDb.collection("RemindersBackup").get()
+            .addOnSuccessListener { result ->
+                if (result.isEmpty) {
+                    Toast.makeText(requireContext(), "No backup found in Cloud.", Toast.LENGTH_SHORT).show()
+                    return@addOnSuccessListener
+                }
+
+                lifecycleScope.launch {
+                    var count = 0
+                    withContext(Dispatchers.IO) {
+                        for (document in result) {
+                            try {
+
+                                val id = document.getLong("reminderid")?.toInt() ?: 0
+                                val name = document.getString("remindername") ?: "Untitled"
+
+
+                                val dateField = document.get("reminderdate")
+                                val dateLong: Long = when (dateField) {
+                                    is Long -> dateField // It's already correct
+                                    is com.google.firebase.Timestamp -> dateField.toDate().time
+                                    else -> System.currentTimeMillis() // Fallback
+                                }
+
+                                val reminder = RemindersEntity(id, name, dateLong)
+
+                                db.schedulerDao().addReminder(reminder)
+                                count++
+                            } catch (e: Exception) {
+                                e.printStackTrace()
+                            }
+                        }
+                    }
+                    Toast.makeText(requireContext(), "Restored $count reminders!", Toast.LENGTH_SHORT).show()
+                    refreshSpinner()
+                }
+            }
+            .addOnFailureListener { e ->
+                Toast.makeText(requireContext(), "Restore Failed: ${e.message}", Toast.LENGTH_SHORT).show()
+            }
+    }
+
+
+    private suspend fun refreshSpinner() {
+        val dbDates = withContext(Dispatchers.IO) { db.schedulerDao().getAllDays() }
+        val uiDates = dbDates.map { dbDate ->
+            val inFmt = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+            val outFmt = SimpleDateFormat("d MMMM yyyy", Locale.getDefault())
+            outFmt.format(inFmt.parse(dbDate)!!)
+        }
+        withContext(Dispatchers.Main) {
+            spinner.adapter = ArrayAdapter(requireContext(), R.layout.spinner_item, uiDates)
         }
     }
 }

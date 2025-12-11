@@ -8,6 +8,6 @@ import java.util.Date
 data class RemindersEntity(
     @PrimaryKey(autoGenerate = true)
     val reminderid: Int = 0,
-    val remindername: String,
-    val reminderdate: Date
+    val remindername: String = "",
+    val reminderdate: Long = 0L
 )
