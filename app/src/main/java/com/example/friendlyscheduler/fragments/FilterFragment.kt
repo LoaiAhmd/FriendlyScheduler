@@ -15,6 +15,7 @@ import com.example.friendlyscheduler.R
 import com.example.friendlyscheduler.data.SchedularDatabase
 import com.example.friendlyscheduler.data.entities.RemindersEntity
 import com.google.android.material.button.MaterialButton
+import com.google.firebase.auth.FirebaseAuth // Import Auth
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -27,6 +28,7 @@ class FilterFragment : Fragment() {
     private lateinit var db: SchedularDatabase
     private lateinit var spinner: Spinner
     private val firestoreDb = FirebaseFirestore.getInstance()
+    private val auth = FirebaseAuth.getInstance()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -40,10 +42,18 @@ class FilterFragment : Fragment() {
         db = SchedularDatabase.getInstance(requireContext())
 
 
+        if (auth.currentUser == null) {
+            auth.signInAnonymously().addOnCompleteListener { task ->
+                if (task.isSuccessful) {
+                } else {
+                    Toast.makeText(requireContext(), "Auth Failed", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+
         lifecycleScope.launch {
             refreshSpinner()
         }
-
 
         btnFilter.setOnClickListener {
             if (spinner.adapter == null || spinner.adapter.count == 0) return@setOnClickListener
@@ -58,7 +68,6 @@ class FilterFragment : Fragment() {
                 }
                 val finalList = reminders.map { r ->
                     val timeFmt = SimpleDateFormat("HH:mm:ss", Locale.getDefault())
-                    // Convert Long back to Date for display
                     "${r.remindername} - ${timeFmt.format(java.util.Date(r.reminderdate))}"
                 }
                 listView.adapter = ArrayAdapter(requireContext(), android.R.layout.simple_list_item_1, finalList)
@@ -67,12 +76,16 @@ class FilterFragment : Fragment() {
         return view
     }
 
-
     fun onFabClick() {
-        val options = arrayOf("Backup ALL to Cloud", "Backup SELECTED Date", "Restore FROM Cloud")
+        if (auth.currentUser == null) {
+            Toast.makeText(requireContext(), "Logging in... Try again in a second", Toast.LENGTH_SHORT).show()
+            auth.signInAnonymously()
+            return
+        }
 
+        val options = arrayOf("Backup ALL to Cloud", "Backup SELECTED Date", "Restore FROM Cloud")
         val builder = AlertDialog.Builder(requireContext())
-        builder.setTitle("Cloud Sync")
+        builder.setTitle("Cloud Sync (Private)")
         builder.setItems(options) { _, which ->
             when (which) {
                 0 -> uploadToFirestore(uploadAll = true)
@@ -89,8 +102,8 @@ class FilterFragment : Fragment() {
         builder.show()
     }
 
-
     private fun uploadToFirestore(uploadAll: Boolean) {
+        val userId = auth.currentUser?.uid ?: return
         lifecycleScope.launch {
             val remindersToUpload = withContext(Dispatchers.IO) {
                 if (uploadAll) {
@@ -109,17 +122,20 @@ class FilterFragment : Fragment() {
             }
 
             val batch = firestoreDb.batch()
-            val collectionRef = firestoreDb.collection("RemindersBackup")
+
+            // CHANGE: Path is now users/{userId}/reminders
+            val collectionRef = firestoreDb.collection("users")
+                .document(userId)
+                .collection("reminders")
 
             for (reminder in remindersToUpload) {
-                // Use ID as document name to prevent duplicates
                 val docRef = collectionRef.document(reminder.reminderid.toString())
                 batch.set(docRef, reminder)
             }
 
             batch.commit()
                 .addOnSuccessListener {
-                    Toast.makeText(requireContext(), "Backup Successful!", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(), "Private Backup Successful!", Toast.LENGTH_SHORT).show()
                 }
                 .addOnFailureListener { e ->
                     Toast.makeText(requireContext(), "Backup Failed: ${e.message}", Toast.LENGTH_SHORT).show()
@@ -127,12 +143,17 @@ class FilterFragment : Fragment() {
         }
     }
 
-
     private fun restoreFromFirestore() {
-        firestoreDb.collection("RemindersBackup").get()
+        val userId = auth.currentUser?.uid ?: return
+
+        // CHANGE: Read from users/{userId}/reminders
+        firestoreDb.collection("users")
+            .document(userId)
+            .collection("reminders")
+            .get()
             .addOnSuccessListener { result ->
                 if (result.isEmpty) {
-                    Toast.makeText(requireContext(), "No backup found in Cloud.", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(), "No private backup found.", Toast.LENGTH_SHORT).show()
                     return@addOnSuccessListener
                 }
 
@@ -141,20 +162,16 @@ class FilterFragment : Fragment() {
                     withContext(Dispatchers.IO) {
                         for (document in result) {
                             try {
-
                                 val id = document.getLong("reminderid")?.toInt() ?: 0
                                 val name = document.getString("remindername") ?: "Untitled"
-
-
                                 val dateField = document.get("reminderdate")
                                 val dateLong: Long = when (dateField) {
-                                    is Long -> dateField // It's already correct
+                                    is Long -> dateField
                                     is com.google.firebase.Timestamp -> dateField.toDate().time
-                                    else -> System.currentTimeMillis() // Fallback
+                                    else -> System.currentTimeMillis()
                                 }
 
                                 val reminder = RemindersEntity(id, name, dateLong)
-
                                 db.schedulerDao().addReminder(reminder)
                                 count++
                             } catch (e: Exception) {
@@ -162,7 +179,7 @@ class FilterFragment : Fragment() {
                             }
                         }
                     }
-                    Toast.makeText(requireContext(), "Restored $count reminders!", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(), "Restored $count private reminders!", Toast.LENGTH_SHORT).show()
                     refreshSpinner()
                 }
             }
@@ -170,7 +187,6 @@ class FilterFragment : Fragment() {
                 Toast.makeText(requireContext(), "Restore Failed: ${e.message}", Toast.LENGTH_SHORT).show()
             }
     }
-
 
     private suspend fun refreshSpinner() {
         val dbDates = withContext(Dispatchers.IO) { db.schedulerDao().getAllDays() }
