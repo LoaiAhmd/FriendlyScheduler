@@ -49,9 +49,13 @@ class MainActivity : AppCompatActivity() {
         }
         fab.setOnClickListener {
             val currentFragment = supportFragmentManager.findFragmentById(R.id.fragmentContainerView)
+
             when(currentFragment){
                 is ReminderFragment -> {
                     currentFragment.onClickFAB(false, null)
+                }
+                is FilterFragment -> {
+                    currentFragment.onFabClick()
                 }
             }
         }

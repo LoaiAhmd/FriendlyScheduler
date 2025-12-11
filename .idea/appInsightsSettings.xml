@@ -8,10 +8,10 @@
             <InsightsFilterSettings>
               <option name="connection">
                 <ConnectionSetting>
-                  <option name="appId" value="PLACEHOLDER" />
-                  <option name="mobileSdkAppId" value="" />
-                  <option name="projectId" value="" />
-                  <option name="projectNumber" value="" />
+                  <option name="appId" value="com.example.friendlyscheduler" />
+                  <option name="mobileSdkAppId" value="1:80046524846:android:62022e78a1c3c22263e03f" />
+                  <option name="projectId" value="friendlyscheduler-14d6c" />
+                  <option name="projectNumber" value="80046524846" />
                 </ConnectionSetting>
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />

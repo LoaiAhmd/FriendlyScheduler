@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "80046524846",
+    "project_id": "friendlyscheduler-14d6c",
+    "storage_bucket": "friendlyscheduler-14d6c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:80046524846:android:62022e78a1c3c22263e03f",
+        "android_client_info": {
+          "package_name": "com.example.friendlyscheduler"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDXn5EHJAhHaIzsuVHnErogDDD-3arVLfs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
