@@ -11,9 +11,9 @@
         android:id="@+id/spinnerFilteredReminders"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/white"
-        android:textAlignment="center"
-        android:layout_margin="12dp" />
+        android:layout_margin="12dp"
+        tools:ignore="TouchTargetSizeCheck"
+        />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnApplyFilter"

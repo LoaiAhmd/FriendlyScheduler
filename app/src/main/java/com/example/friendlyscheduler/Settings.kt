@@ -101,18 +101,17 @@ class Settings : AppCompatActivity() {
         val listitems = listOf<String>(
             getString(R.string.string_spinner_select),
             "\uD83C\uDDEA\uD83C\uDDEC اللغة العربية",
-            "English \uD83C\uDFC8")
-        val arrayAdapter = ArrayAdapter(this, R.layout.spinner_item, listitems)
-        arrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        spinner.adapter = arrayAdapter
-        val savedLang = spLanguage.getString("Language", "en")
-        spinner.setSelection(
-            when (savedLang) {
-                "ar" -> 1
-                "en" -> 2
-                else -> 0
-            }
+            "English \uD83C\uDDFA\uD83C\uDDF8"
         )
+        spinner.adapter = ArrayAdapter(this, R.layout.spinner_item, listitems)
+//        val savedLang = spLanguage.getString("Language", "en")
+//        spinner.setSelection(
+//            when (savedLang) {
+//                "ar" -> 1
+//                "en" -> 2
+//                else -> 0
+//            }
+//        )
 //        spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
 //            override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
 //                when (position) {
@@ -139,7 +138,7 @@ class Settings : AppCompatActivity() {
     }
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (item.itemId == android.R.id.home) {
-            onBackPressed()
+            finish()
             return true
         }
         return super.onOptionsItemSelected(item)

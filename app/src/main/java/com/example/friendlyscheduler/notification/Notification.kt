@@ -29,7 +29,7 @@ const val TITLE_EXTRA = "Title Extra"
 const val MESSAGE_EXTRA = "Message Extra"
 
 class Notification : BroadcastReceiver() {
-    override fun onReceive(context: Context?, intent: Intent?) {
+    override fun onReceive(context: Context, intent: Intent?) {
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.mipmap.ic_launcher_round)
             .setContentTitle(intent?.getStringExtra(TITLE_EXTRA))

@@ -59,7 +59,7 @@ fun FilterScreen(modifier: Modifier = Modifier) {
                 label = { Text("Select Reminder") },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .menuAnchor()
+//                    .menuAnchor()
             )
 
             DropdownMenu(
