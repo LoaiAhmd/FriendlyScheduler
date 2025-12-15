@@ -19,7 +19,6 @@ import android.widget.Spinner
 import android.widget.Switch
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.appcompat.widget.Toolbar
 import androidx.core.content.ContextCompat
@@ -30,7 +29,6 @@ import java.util.Locale
 
 class Settings : BaseActivity() {
 
-    private lateinit var spinner : Spinner
     private lateinit var spDarkMode : SharedPreferences
     private lateinit var spNotifications : SharedPreferences
     private lateinit var spLanguage : SharedPreferences
