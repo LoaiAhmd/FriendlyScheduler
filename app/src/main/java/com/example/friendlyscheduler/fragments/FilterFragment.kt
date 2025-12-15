@@ -146,7 +146,7 @@ class FilterFragment : Fragment() {
     private fun restoreFromFirestore() {
         val userId = auth.currentUser?.uid ?: return
 
-        // CHANGE: Read from users/{userId}/reminders
+
         firestoreDb.collection("users")
             .document(userId)
             .collection("reminders")
