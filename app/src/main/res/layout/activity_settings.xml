@@ -49,13 +49,25 @@
             android:trackTint="@color/black"
             tools:ignore="TouchTargetSizeCheck" />
 
-        <Spinner
-            android:id="@+id/spinner"
+        <RadioGroup
+            android:id="@+id/langGroup"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            tools:ignore="TouchTargetSizeCheck"
-            />
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rbAr"
+                android:text="🇪🇬 اللغة العربية"
+                android:layout_weight="1"
+                />
+
+            <RadioButton
+                android:id="@+id/rbEn"
+                android:text="English 🇺🇸"
+                android:layout_weight="1"
+                />
+        </RadioGroup>
+
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

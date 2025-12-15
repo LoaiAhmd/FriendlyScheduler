@@ -1,18 +1,20 @@
 package com.example.friendlyscheduler
 
 import android.Manifest
+import android.annotation.TargetApi
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.content.res.Configuration
+import android.content.res.Resources
 import android.os.Build
 import android.os.Build.VERSION.SDK_INT
 import android.os.Bundle
+import android.preference.PreferenceManager
 import android.view.MenuItem
-import android.view.View
-import android.widget.AdapterView
-import android.widget.ArrayAdapter
+import android.widget.RadioButton
+import android.widget.RadioGroup
 import android.widget.Spinner
 import android.widget.Switch
 import android.widget.Toast
@@ -25,7 +27,8 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import java.util.Locale
 
-class Settings : AppCompatActivity() {
+
+class Settings : BaseActivity() {
 
     private lateinit var spinner : Spinner
     private lateinit var spDarkMode : SharedPreferences
@@ -97,31 +100,28 @@ class Settings : AppCompatActivity() {
         }
 
         spLanguage = getSharedPreferences("Language", MODE_PRIVATE)
-        spinner = findViewById<Spinner>(R.id.spinner)
-        val listitems = listOf<String>(
-            getString(R.string.string_spinner_select),
-            "\uD83C\uDDEA\uD83C\uDDEC اللغة العربية",
-            "English \uD83C\uDDFA\uD83C\uDDF8"
-        )
-        spinner.adapter = ArrayAdapter(this, R.layout.spinner_item, listitems)
-//        val savedLang = spLanguage.getString("Language", "en")
-//        spinner.setSelection(
-//            when (savedLang) {
-//                "ar" -> 1
-//                "en" -> 2
-//                else -> 0
-//            }
-//        )
-//        spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-//            override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
-//                when (position) {
-//                    0 -> {}
-//                    1 -> setLocale("ar")
-//                    2 -> setLocale("en")
-//                }
-//            }
-//            override fun onNothingSelected(parent: AdapterView<*>) {}
-//        }
+        val langGroup = findViewById<RadioGroup>(R.id.langGroup)
+        val rbAr = findViewById<RadioButton>(R.id.rbAr)
+        val rbEn = findViewById<RadioButton>(R.id.rbEn)
+
+        when (LocaleHelper.getLanguage(this)) {
+            "ar" -> rbAr.isChecked = true
+            "en" -> rbEn.isChecked = true
+        }
+
+        langGroup.setOnCheckedChangeListener { _, checkedId ->
+            when (checkedId) {
+                R.id.rbAr -> {
+                    LocaleHelper.setLocale(this, "ar")
+                    startActivity(Intent(this, MainActivity::class.java))
+                }
+                R.id.rbEn -> {
+                    LocaleHelper.setLocale(this, "en")
+                    startActivity(Intent(this, MainActivity::class.java))
+                }
+            }
+        }
+
     }
 
     private fun darkMode(switch: Switch) {
@@ -142,5 +142,66 @@ class Settings : AppCompatActivity() {
             return true
         }
         return super.onOptionsItemSelected(item)
+    }
+}
+
+object LocaleHelper {
+    private const val SELECTED_LANGUAGE = "Locale.Helper.Selected.Language"
+    fun onAttach(context: Context): Context {
+        val lang = getPersistedData(context, Locale.getDefault().getLanguage())
+        return setLocale(context, lang)
+    }
+
+    fun onAttach(context: Context, defaultLanguage: String?): Context {
+        val lang = getPersistedData(context, defaultLanguage)
+        return setLocale(context, lang)
+    }
+
+    fun getLanguage(context: Context?): String? {
+        return getPersistedData(context, Locale.getDefault().getLanguage())
+    }
+
+    fun setLocale(context: Context, language: String?): Context {
+        persist(context, language)
+        if (SDK_INT >= Build.VERSION_CODES.N) {
+            return updateResources(context, language)
+        }
+        return updateResourcesLegacy(context, language)
+    }
+
+    private fun getPersistedData(context: Context?, defaultLanguage: String?): String? {
+        val preferences = PreferenceManager.getDefaultSharedPreferences(context)
+        return preferences.getString(SELECTED_LANGUAGE, defaultLanguage)
+    }
+
+    private fun persist(context: Context?, language: String?) {
+        val preferences = PreferenceManager.getDefaultSharedPreferences(context)
+        val editor = preferences.edit()
+        editor.putString(SELECTED_LANGUAGE, language)
+        editor.apply()
+    }
+
+    @TargetApi(Build.VERSION_CODES.N)
+    private fun updateResources(context: Context, language: String?): Context {
+        val locale: Locale = Locale(language)
+        Locale.setDefault(locale)
+        val configuration: Configuration = context.getResources().getConfiguration()
+        configuration.setLocale(locale)
+        configuration.setLayoutDirection(locale)
+        return context.createConfigurationContext(configuration)
+    }
+
+    @Suppress("deprecation")
+    private fun updateResourcesLegacy(context: Context, language: String?): Context {
+        val locale: Locale = Locale(language)
+        Locale.setDefault(locale)
+        val resources: Resources = context.getResources()
+        val configuration: Configuration = resources.getConfiguration()
+        configuration.locale = locale
+        if (SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1) {
+            configuration.setLayoutDirection(locale)
+        }
+        resources.updateConfiguration(configuration, resources.getDisplayMetrics())
+        return context
     }
 }

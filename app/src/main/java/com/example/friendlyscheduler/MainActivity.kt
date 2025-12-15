@@ -1,12 +1,10 @@
 package com.example.friendlyscheduler
 
 import android.content.Intent
-import android.content.res.ColorStateList
 import android.os.Bundle
 import android.widget.ImageButton
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
-import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
@@ -14,7 +12,7 @@ import androidx.fragment.app.FragmentManager
 import com.example.friendlyscheduler.fragments.FilterFragment
 import com.example.friendlyscheduler.fragments.ReminderFragment
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
 
